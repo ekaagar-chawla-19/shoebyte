@@ -125,7 +125,7 @@ const BrowseScreen = () => {
                 <div className="flex items-center gap-3 mt-2">
                   <span className="text-sm font-bold text-foreground">${shoe.price}</span>
                   <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                    <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+                    <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
                     {shoe.rating}
                   </span>
                   {isRecommendations && (
