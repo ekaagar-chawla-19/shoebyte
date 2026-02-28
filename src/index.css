@@ -6,48 +6,48 @@
 
 @layer base {
   :root {
-    --background: 225 30% 6%;
+    --background: 232 36% 12%;
     --foreground: 220 25% 96%;
 
-    --card: 225 25% 10%;
+    --card: 231 32% 16%;
     --card-foreground: 220 25% 96%;
 
-    --popover: 225 25% 10%;
+    --popover: 231 32% 16%;
     --popover-foreground: 220 25% 96%;
 
-    --primary: 252 90% 60%;
+    --primary: 231 64% 62%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 200 100% 55%;
+    --secondary: 224 74% 66%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 225 20% 15%;
-    --muted-foreground: 220 15% 55%;
+    --muted: 231 26% 22%;
+    --muted-foreground: 225 20% 72%;
 
-    --accent: 270 80% 65%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 256 68% 70%;
+    --accent-foreground: 220 25% 96%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 225 20% 16%;
-    --input: 225 20% 16%;
-    --ring: 252 90% 60%;
+    --border: 231 25% 28%;
+    --input: 231 25% 28%;
+    --ring: 231 64% 62%;
 
     --radius: 1rem;
 
-    --glow-primary: 252 90% 60%;
-    --glow-secondary: 200 100% 55%;
-    --surface-elevated: 225 22% 13%;
+    --glow-primary: 231 64% 62%;
+    --glow-secondary: 224 74% 66%;
+    --surface-elevated: 232 30% 20%;
 
-    --sidebar-background: 225 30% 6%;
+    --sidebar-background: 232 36% 12%;
     --sidebar-foreground: 220 25% 96%;
-    --sidebar-primary: 252 90% 60%;
+    --sidebar-primary: 231 64% 62%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 225 20% 15%;
+    --sidebar-accent: 231 26% 22%;
     --sidebar-accent-foreground: 220 25% 96%;
-    --sidebar-border: 225 20% 16%;
-    --sidebar-ring: 252 90% 60%;
+    --sidebar-border: 231 25% 28%;
+    --sidebar-ring: 231 64% 62%;
   }
 }
 
@@ -59,6 +59,11 @@
   body {
     @apply bg-background text-foreground font-body antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
+    background-image:
+      radial-gradient(120% 80% at 10% 10%, hsl(var(--primary) / 0.18), transparent 55%),
+      radial-gradient(90% 70% at 85% 20%, hsl(var(--secondary) / 0.16), transparent 60%),
+      radial-gradient(110% 80% at 50% 100%, hsl(var(--accent) / 0.14), transparent 65%);
+    background-attachment: fixed;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -68,18 +73,18 @@
 
 @layer utilities {
   .glow-primary {
-    box-shadow: 0 0 40px -5px hsl(var(--primary) / 0.5),
-                0 0 80px -15px hsl(var(--primary) / 0.25);
+    box-shadow: 0 0 30px -10px hsl(var(--primary) / 0.4),
+                0 0 56px -20px hsl(var(--primary) / 0.22);
   }
 
   .glow-secondary {
-    box-shadow: 0 0 40px -5px hsl(var(--secondary) / 0.5),
-                0 0 80px -15px hsl(var(--secondary) / 0.25);
+    box-shadow: 0 0 30px -10px hsl(var(--secondary) / 0.38),
+                0 0 56px -20px hsl(var(--secondary) / 0.22);
   }
 
   .glow-accent {
-    box-shadow: 0 0 40px -5px hsl(var(--accent) / 0.5),
-                0 0 80px -15px hsl(var(--accent) / 0.25);
+    box-shadow: 0 0 26px -12px hsl(var(--accent) / 0.35),
+                0 0 44px -22px hsl(var(--accent) / 0.2);
   }
 
   .gradient-primary {
@@ -98,7 +103,7 @@
   }
 
   .gradient-vivid-text {
-    background: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--primary)), hsl(var(--accent)));
+    background: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--accent)), hsl(var(--primary)));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -120,7 +125,7 @@
     position: absolute;
     border-radius: 50%;
     filter: blur(80px);
-    opacity: 0.12;
+    opacity: 0.18;
     pointer-events: none;
   }
 
@@ -230,8 +235,8 @@
 }
 
 @keyframes border-breathe {
-  0%, 100% { border-color: rgba(6,182,212,0.35); box-shadow: 0 0 0 0 rgba(6,182,212,0); }
-  50% { border-color: rgba(6,182,212,0.85); box-shadow: 0 0 22px rgba(6,182,212,0.2); }
+  0%, 100% { border-color: rgba(138,123,255,0.35); box-shadow: 0 0 0 0 rgba(138,123,255,0); }
+  50% { border-color: rgba(138,123,255,0.85); box-shadow: 0 0 22px rgba(138,123,255,0.2); }
 }
 
 @keyframes ping-in {

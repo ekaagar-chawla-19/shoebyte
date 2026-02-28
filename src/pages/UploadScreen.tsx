@@ -14,13 +14,13 @@ const FootOutlineIcon = () => (
   <svg width="60" height="80" viewBox="0 0 60 80" fill="none" className="mb-4">
     <path
       d="M 17 24 C 17 10 24 5 30 5 C 36 5 43 10 43 24 L 43 58 C 43 70 37 76 30 76 C 23 76 17 70 17 58 Z"
-      stroke="#06B6D4" strokeWidth="1.5" fill="rgba(6,182,212,0.06)" strokeOpacity="0.7"
+      stroke="#8A7BFF" strokeWidth="1.5" fill="rgba(138,123,255,0.06)" strokeOpacity="0.7"
     />
-    <ellipse cx="22" cy="8"  rx="4" ry="6" stroke="#06B6D4" strokeWidth="1.4" fill="rgba(6,182,212,0.06)" strokeOpacity="0.7" />
-    <ellipse cx="27" cy="4"  rx="3.5" ry="5.5" stroke="#06B6D4" strokeWidth="1.4" fill="rgba(6,182,212,0.06)" strokeOpacity="0.7" />
-    <ellipse cx="32" cy="3"  rx="3.5" ry="5.5" stroke="#06B6D4" strokeWidth="1.4" fill="rgba(6,182,212,0.06)" strokeOpacity="0.7" />
-    <ellipse cx="37" cy="5"  rx="3" ry="5" stroke="#06B6D4" strokeWidth="1.4" fill="rgba(6,182,212,0.06)" strokeOpacity="0.7" />
-    <ellipse cx="41" cy="9"  rx="2.5" ry="4" stroke="#06B6D4" strokeWidth="1.4" fill="rgba(6,182,212,0.06)" strokeOpacity="0.7" />
+    <ellipse cx="22" cy="8"  rx="4" ry="6" stroke="#8A7BFF" strokeWidth="1.4" fill="rgba(138,123,255,0.06)" strokeOpacity="0.7" />
+    <ellipse cx="27" cy="4"  rx="3.5" ry="5.5" stroke="#8A7BFF" strokeWidth="1.4" fill="rgba(138,123,255,0.06)" strokeOpacity="0.7" />
+    <ellipse cx="32" cy="3"  rx="3.5" ry="5.5" stroke="#8A7BFF" strokeWidth="1.4" fill="rgba(138,123,255,0.06)" strokeOpacity="0.7" />
+    <ellipse cx="37" cy="5"  rx="3" ry="5" stroke="#8A7BFF" strokeWidth="1.4" fill="rgba(138,123,255,0.06)" strokeOpacity="0.7" />
+    <ellipse cx="41" cy="9"  rx="2.5" ry="4" stroke="#8A7BFF" strokeWidth="1.4" fill="rgba(138,123,255,0.06)" strokeOpacity="0.7" />
   </svg>
 );
 
@@ -131,7 +131,7 @@ const UploadScreen = () => {
             {/* Header */}
             <div className="relative z-10 flex items-center justify-center pt-14 pb-2">
               <img src={shoebyteLogo} alt="ShoeByte" className="w-8 h-8 rounded-xl mr-2"
-                style={{ border: "1.5px solid #4F46E5" }} />
+                style={{ border: "1.5px solid #5B6EE1" }} />
               <span className="font-display font-bold text-white text-base">ShoeByte</span>
             </div>
 
@@ -151,14 +151,14 @@ const UploadScreen = () => {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     style={{
-                      background: "rgba(0,0,0,0.65)",
+                      background: "rgba(22,24,56,0.62)",
                       backdropFilter: "blur(6px)",
-                      border: "1px solid rgba(6,182,212,0.6)",
+                      border: "1px solid rgba(138,123,255,0.6)",
                       borderRadius: 20,
                       padding: "6px 12px",
                     }}
                   >
-                    <span className="text-xs font-mono" style={{ color: "#06B6D4" }}>● 27.3 cm</span>
+                    <span className="text-xs font-mono" style={{ color: "#8A7BFF" }}>● 27.3 cm</span>
                   </motion.div>
                 )}
                 {archVisible && (
@@ -166,32 +166,32 @@ const UploadScreen = () => {
                     className="absolute left-5 animate-ping-in"
                     style={{
                       top: "46%",
-                      background: "rgba(0,0,0,0.65)",
+                      background: "rgba(22,24,56,0.62)",
                       backdropFilter: "blur(6px)",
-                      border: "1px solid rgba(79,70,229,0.6)",
+                      border: "1px solid rgba(91,110,225,0.6)",
                       borderRadius: 20,
                       padding: "6px 12px",
                     }}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                   >
-                    <span className="text-xs font-mono" style={{ color: "#818CF8" }}>● Med Arch</span>
+                    <span className="text-xs font-mono" style={{ color: "#7C82D9" }}>● Med Arch</span>
                   </motion.div>
                 )}
                 {heelVisible && (
                   <motion.div
                     className="absolute bottom-6 left-5 animate-ping-in"
                     style={{
-                      background: "rgba(0,0,0,0.65)",
+                      background: "rgba(22,24,56,0.62)",
                       backdropFilter: "blur(6px)",
-                      border: "1px solid rgba(6,182,212,0.6)",
+                      border: "1px solid rgba(138,123,255,0.6)",
                       borderRadius: 20,
                       padding: "6px 12px",
                     }}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                   >
-                    <span className="text-xs font-mono" style={{ color: "#06B6D4" }}>● Wide Fit</span>
+                    <span className="text-xs font-mono" style={{ color: "#8A7BFF" }}>● Wide Fit</span>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -208,7 +208,7 @@ const UploadScreen = () => {
                   className="h-full rounded-full"
                   style={{
                     width: `${progress}%`,
-                    background: "linear-gradient(90deg, #4F46E5, #06B6D4)",
+                    background: "linear-gradient(90deg, #5B6EE1, #8A7BFF)",
                     transition: "width 0.1s linear",
                   }}
                 />
@@ -236,10 +236,10 @@ const UploadScreen = () => {
           </motion.button>
           <div className="flex items-center gap-1.5">
             <img src={shoebyteLogo} alt="ShoeByte" className="w-7 h-7 rounded-xl"
-              style={{ border: "1.5px solid #4F46E5", boxShadow: "0 0 8px rgba(79,70,229,0.45)" }} />
+              style={{ border: "1.5px solid #5B6EE1", boxShadow: "0 0 8px rgba(91,110,225,0.45)" }} />
             <div>
               <p className="font-display font-bold text-foreground text-xs leading-none">ShoeByte</p>
-              <p className="text-[9px] italic leading-none mt-0.5" style={{ color: "#06B6D4" }}>No Size Fits All</p>
+              <p className="text-[9px] italic leading-none mt-0.5" style={{ color: "#8A7BFF" }}>No Size Fits All</p>
             </div>
           </div>
         </div>
@@ -265,21 +265,14 @@ const UploadScreen = () => {
               <div
                 className="w-full rounded-3xl p-8 flex flex-col items-center justify-center text-center mb-6 animate-border-breathe"
                 style={{
-                  border: "2px dashed rgba(6,182,212,0.45)",
+                  border: "2px dashed rgba(138,123,255,0.45)",
                   minHeight: 240,
                 }}
               >
                 <FootOutlineIcon />
-                <p className="text-sm text-foreground font-medium mb-2 leading-snug">
-                  Place your foot on an A4 sheet<br />of paper and take a photo<br />from directly above
+                <p className="text-sm text-muted-foreground font-medium mb-2 leading-snug">
+                  Upload a foot photo to continue
                 </p>
-                <div
-                  className="flex items-center gap-2 mt-4 px-3 py-2 rounded-xl"
-                  style={{ background: "rgba(6,182,212,0.08)" }}
-                >
-                  <span className="text-sm">💡</span>
-                  <p className="text-xs" style={{ color: "#06B6D4" }}>Good lighting = better results</p>
-                </div>
               </div>
 
               <input ref={fileInputRef} type="file" accept="image/*" capture="environment" onChange={handleFile} className="hidden" />
@@ -287,7 +280,7 @@ const UploadScreen = () => {
                 whileTap={{ scale: 0.97 }}
                 onClick={() => fileInputRef.current?.click()}
                 className="w-full px-8 py-4 rounded-2xl text-white font-display font-semibold flex items-center justify-center gap-3"
-                style={{ background: "linear-gradient(135deg, #4F46E5, #06B6D4)", boxShadow: "0 0 20px rgba(79,70,229,0.4)" }}
+                style={{ background: "linear-gradient(135deg, #5B6EE1, #8A7BFF)", boxShadow: "0 0 20px rgba(91,110,225,0.4)" }}
               >
                 <Upload className="w-5 h-5" />
                 Upload Photo
@@ -313,7 +306,7 @@ const UploadScreen = () => {
                 whileTap={{ scale: 0.97 }}
                 onClick={handleAnalyse}
                 className="w-full px-8 py-4 rounded-2xl text-white font-display font-semibold flex items-center justify-center gap-3"
-                style={{ background: "linear-gradient(135deg, #4F46E5, #06B6D4)", boxShadow: "0 0 20px rgba(79,70,229,0.4)" }}
+                style={{ background: "linear-gradient(135deg, #5B6EE1, #8A7BFF)", boxShadow: "0 0 20px rgba(91,110,225,0.4)" }}
               >
                 <ScanLine className="w-5 h-5" />
                 Analyse My Foot

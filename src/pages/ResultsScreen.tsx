@@ -34,10 +34,10 @@ const ResultsScreen = () => {
           </div>
           <div className="flex items-center gap-1.5">
             <img src={shoebyteLogo} alt="ShoeByte" className="w-7 h-7 rounded-xl"
-              style={{ border: "1.5px solid #4F46E5", boxShadow: "0 0 8px rgba(79,70,229,0.45)" }} />
+              style={{ border: "1.5px solid #5B6EE1", boxShadow: "0 0 8px rgba(91,110,225,0.45)" }} />
             <div>
               <p className="font-display font-bold text-foreground text-xs leading-none">ShoeByte</p>
-              <p className="text-[9px] italic leading-none mt-0.5" style={{ color: "#06B6D4" }}>No Size Fits All</p>
+              <p className="text-[9px] italic leading-none mt-0.5" style={{ color: "#8A7BFF" }}>No Size Fits All</p>
             </div>
           </div>
         </motion.div>
@@ -45,33 +45,33 @@ const ResultsScreen = () => {
         {/* Rotating 3D foot model */}
         <motion.div
           className="relative rounded-2xl overflow-hidden mb-5"
-          style={{ height: 210, background: "rgba(10,10,20,0.6)", border: "1px solid rgba(79,70,229,0.2)" }}
+          style={{ height: 210, background: "rgba(10,10,20,0.6)", border: "1px solid rgba(91,110,225,0.2)" }}
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.15 }}
         >
           {/* Ambient glow corners */}
           <div className="absolute top-0 left-0 w-24 h-24 rounded-full"
-            style={{ background: "rgba(79,70,229,0.12)", filter: "blur(24px)" }} />
+            style={{ background: "rgba(91,110,225,0.12)", filter: "blur(24px)" }} />
           <div className="absolute bottom-0 right-0 w-24 h-24 rounded-full"
-            style={{ background: "rgba(6,182,212,0.1)", filter: "blur(24px)" }} />
+            style={{ background: "rgba(138,123,255,0.1)", filter: "blur(24px)" }} />
 
           <FootScanViewer mode="results" style={{ width: "100%", height: "100%" }} />
 
           {/* "Scan complete" chip */}
           <div
             className="absolute top-3 right-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full"
-            style={{ background: "rgba(0,0,0,0.65)", backdropFilter: "blur(6px)", border: "1px solid rgba(6,182,212,0.4)" }}
+            style={{ background: "rgba(22,24,56,0.62)", backdropFilter: "blur(6px)", border: "1px solid rgba(138,123,255,0.4)" }}
           >
-            <div className="w-1.5 h-1.5 rounded-full bg-cyan-400" style={{ boxShadow: "0 0 6px #06B6D4" }} />
-            <span className="text-[9px] font-mono" style={{ color: "#06B6D4" }}>Scan complete</span>
+            <div className="w-1.5 h-1.5 rounded-full bg-primary" style={{ boxShadow: "0 0 6px #8A7BFF" }} />
+            <span className="text-[9px] font-mono" style={{ color: "#8A7BFF" }}>Scan complete</span>
           </div>
         </motion.div>
 
         {/* Results card — gradient border */}
         <motion.div
           className="rounded-2xl mb-6"
-          style={{ padding: "1.5px", background: "linear-gradient(135deg, #4F46E5, #06B6D4, #7C3AED)" }}
+          style={{ padding: "1.5px", background: "linear-gradient(135deg, #5B6EE1, #8A7BFF, #7C82D9)" }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
@@ -94,7 +94,7 @@ const ResultsScreen = () => {
                     className="text-sm font-display font-bold"
                     style={
                       label === "Fit profile"
-                        ? { background: "linear-gradient(135deg, #4F46E5, #06B6D4)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }
+                        ? { background: "linear-gradient(135deg, #5B6EE1, #8A7BFF)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }
                         : { color: "hsl(var(--foreground))" }
                     }
                   >
@@ -108,12 +108,12 @@ const ResultsScreen = () => {
             <div className="mt-4 pt-4 border-t border-border">
               <div className="flex items-center justify-between mb-1.5">
                 <span className="text-xs text-muted-foreground">Overall Fit Score</span>
-                <span className="text-sm font-bold" style={{ color: "#06B6D4" }}>87 / 100</span>
+                <span className="text-sm font-bold" style={{ color: "#8A7BFF" }}>87 / 100</span>
               </div>
               <div className="h-2 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.08)" }}>
                 <motion.div
                   className="h-full rounded-full"
-                  style={{ background: "linear-gradient(90deg, #4F46E5, #06B6D4)" }}
+                  style={{ background: "linear-gradient(90deg, #5B6EE1, #8A7BFF)" }}
                   initial={{ width: "0%" }}
                   animate={{ width: "87%" }}
                   transition={{ delay: 0.8, duration: 1, ease: "easeOut" }}
@@ -129,7 +129,7 @@ const ResultsScreen = () => {
             whileTap={{ scale: 0.97 }}
             onClick={() => navigate("/browse?mode=recommendations")}
             className="w-full rounded-2xl p-4 flex items-center justify-center gap-3 text-white font-display font-semibold"
-            style={{ background: "linear-gradient(135deg, #4F46E5, #06B6D4)", boxShadow: "0 0 20px rgba(79,70,229,0.35)" }}
+            style={{ background: "linear-gradient(135deg, #5B6EE1, #8A7BFF)", boxShadow: "0 0 20px rgba(91,110,225,0.35)" }}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.85 }}

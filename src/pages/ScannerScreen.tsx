@@ -228,7 +228,7 @@ const ScannerScreen = () => {
                 ) : (
                   <>
                     <p className={`font-display font-semibold text-base ${
-                      status === "complete" ? "text-green-400" : "gradient-vivid-text"
+                      status === "complete" ? "text-primary" : "gradient-vivid-text"
                     }`}>
                       {statusLabels[status]}
                     </p>

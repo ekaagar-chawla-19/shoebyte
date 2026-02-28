@@ -52,7 +52,7 @@ const SplashScreen = () => {
               style={{
                 width: 156,
                 height: 156,
-                background: "linear-gradient(135deg, #4F46E5, #06B6D4)",
+                background: "linear-gradient(135deg, #5B6EE1, #8A7BFF)",
                 filter: "blur(18px)",
               }}
             />
@@ -80,7 +80,7 @@ const SplashScreen = () => {
 
           <motion.p
             className="mt-1 text-sm italic font-medium"
-            style={{ color: "#06B6D4" }}
+            style={{ color: "#8A7BFF" }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.7 }}

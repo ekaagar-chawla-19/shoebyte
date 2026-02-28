@@ -42,11 +42,11 @@ const SettingsScreen = () => {
               src={shoebyteLogo}
               alt="ShoeByte"
               className="w-7 h-7 rounded-xl"
-              style={{ border: "1.5px solid #4F46E5", boxShadow: "0 0 8px rgba(79,70,229,0.45)" }}
+              style={{ border: "1.5px solid #5B6EE1", boxShadow: "0 0 8px rgba(91,110,225,0.45)" }}
             />
             <div>
               <p className="font-display font-bold text-foreground text-xs leading-none">ShoeByte</p>
-              <p className="text-[9px] italic leading-none mt-0.5" style={{ color: "#06B6D4" }}>No Size Fits All</p>
+              <p className="text-[9px] italic leading-none mt-0.5" style={{ color: "#8A7BFF" }}>No Size Fits All</p>
             </div>
           </div>
         </motion.div>

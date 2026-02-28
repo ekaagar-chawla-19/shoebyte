@@ -20,9 +20,9 @@ const getGreeting = () => {
 
 // ── Category gradient for trending tiles ─────────────────────────────────────
 const CAT_GRADIENT: Record<string, string> = {
-  Running: "linear-gradient(135deg, #4F46E5 0%, #06B6D4 100%)",
-  Casual:  "linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%)",
-  Trail:   "linear-gradient(135deg, #06B6D4 0%, #0891B2 100%)",
+  Running: "linear-gradient(135deg, #5B6EE1 0%, #8A7BFF 100%)",
+  Casual:  "linear-gradient(135deg, #7C82D9 0%, #5B6EE1 100%)",
+  Trail:   "linear-gradient(135deg, #8A7BFF 0%, #7C82D9 100%)",
 };
 
 // ── Section heading with left accent ────────────────────────────────────────
@@ -32,12 +32,12 @@ const SectionHeading = ({
   <div className="flex items-center justify-between mb-3">
     <h3
       className="font-display font-semibold text-sm text-foreground pl-3"
-      style={{ borderLeft: "3px solid #4F46E5" }}
+      style={{ borderLeft: "3px solid #5B6EE1" }}
     >
       {label}
     </h3>
     {action && (
-      <button onClick={onAction} className="text-xs font-semibold" style={{ color: "#4F46E5" }}>
+      <button onClick={onAction} className="text-xs font-semibold" style={{ color: "#5B6EE1" }}>
         {action}
       </button>
     )}
@@ -82,12 +82,12 @@ const Dashboard = () => {
           <div className="flex items-center gap-3">
             <motion.div
               className="relative flex-shrink-0"
-              style={{ borderRadius: 16, border: "2px solid #4F46E5" }}
+              style={{ borderRadius: 16, border: "2px solid #5B6EE1" }}
               animate={{
                 boxShadow: [
-                  "0 0 0 0 rgba(79,70,229,0.55), 0 0 12px rgba(79,70,229,0.4)",
-                  "0 0 0 5px rgba(79,70,229,0.12), 0 0 22px rgba(79,70,229,0.35)",
-                  "0 0 0 0 rgba(79,70,229,0.55), 0 0 12px rgba(79,70,229,0.4)",
+                  "0 0 0 0 rgba(91,110,225,0.55), 0 0 12px rgba(91,110,225,0.4)",
+                  "0 0 0 5px rgba(91,110,225,0.12), 0 0 22px rgba(91,110,225,0.35)",
+                  "0 0 0 0 rgba(91,110,225,0.55), 0 0 12px rgba(91,110,225,0.4)",
                 ],
               }}
               transition={{ duration: 2.5, repeat: Infinity }}
@@ -107,7 +107,7 @@ const Dashboard = () => {
               </h2>
               <p
                 className="text-[12px] italic font-medium leading-none mt-1"
-                style={{ color: "#06B6D4", textShadow: "0 0 10px rgba(6,182,212,0.55)" }}
+                style={{ color: "#8A7BFF", textShadow: "0 0 10px rgba(138,123,255,0.55)" }}
               >
                 No Size Fits All
               </p>
@@ -201,8 +201,8 @@ const Dashboard = () => {
         >
           <SectionHeading label="Trending Now" action="See all" onAction={() => navigate("/browse")} />
           <div className="flex items-center gap-1.5 mb-2.5">
-            <Footprints className="w-3 h-3" style={{ color: "#06B6D4" }} />
-            <span className="text-[10px]" style={{ color: "#06B6D4" }}>Recommended for your foot type</span>
+            <Footprints className="w-3 h-3" style={{ color: "#8A7BFF" }} />
+            <span className="text-[10px]" style={{ color: "#8A7BFF" }}>Recommended for your foot type</span>
           </div>
 
           <div className="flex gap-3 overflow-x-auto pb-1 scrollbar-none">
@@ -224,11 +224,11 @@ const Dashboard = () => {
                 <div className="flex items-center gap-1.5">
                   <span
                     className="text-[9px] px-1.5 py-0.5 rounded-full font-medium"
-                    style={{ background: "rgba(79,70,229,0.2)", color: "#818CF8" }}
+                    style={{ background: "rgba(91,110,225,0.2)", color: "#7C82D9" }}
                   >
                     {shoe.category}
                   </span>
-                  <span className="flex items-center gap-0.5 text-[9px]" style={{ color: "#06B6D4" }}>
+                  <span className="flex items-center gap-0.5 text-[9px]" style={{ color: "#8A7BFF" }}>
                     <Star className="w-2.5 h-2.5 fill-current" />
                     {shoe.rating}
                   </span>
@@ -293,8 +293,8 @@ const Dashboard = () => {
               key={label}
               className="flex-1 rounded-2xl p-3 text-center"
               style={{
-                background: "linear-gradient(135deg, rgba(79,70,229,0.22), rgba(6,182,212,0.14))",
-                border: "1px solid rgba(79,70,229,0.3)",
+                background: "linear-gradient(135deg, rgba(91,110,225,0.22), rgba(138,123,255,0.14))",
+                border: "1px solid rgba(91,110,225,0.3)",
               }}
             >
               <Icon className="w-4 h-4 text-primary mx-auto mb-1" />
@@ -307,7 +307,7 @@ const Dashboard = () => {
         {/* ── Footer ────────────────────────────────────────────────────── */}
         <motion.footer
           className="border-t pt-5 pb-2"
-          style={{ borderColor: "rgba(79,70,229,0.2)" }}
+          style={{ borderColor: "rgba(91,110,225,0.2)" }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.8 }}

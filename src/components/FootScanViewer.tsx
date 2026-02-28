@@ -1,49 +1,77 @@
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
 // ─── Foot geometry ────────────────────────────────────────────────────────────
 
-const WIRE_COLOR = "#06B6D4";
-const FILL_COLOR = "#4F46E5";
+const WIRE_COLOR = "#8A7BFF";
+const FILL_COLOR = "#5B6EE1";
 
 const FootBody = () => {
-  const toes: { pos: [number, number, number]; r: number }[] = [
-    { pos: [-0.54, 0.12, 1.36], r: 0.17 },
-    { pos: [-0.27, 0.16, 1.43], r: 0.155 },
-    { pos: [0.02,  0.16, 1.45], r: 0.15 },
-    { pos: [0.30,  0.12, 1.37], r: 0.135 },
-    { pos: [0.52,  0.08, 1.24], r: 0.115 },
+  const footGeometry = useMemo(() => {
+    // Draw a clear footprint silhouette (top view), then extrude it for thickness.
+    const shape = new THREE.Shape();
+    shape.moveTo(-0.4, -1.05);
+    shape.quadraticCurveTo(-0.7, -0.85, -0.72, -0.45);
+    shape.bezierCurveTo(-0.82, -0.05, -0.86, 0.42, -0.62, 0.9);
+    shape.bezierCurveTo(-0.35, 1.22, 0.0, 1.36, 0.38, 1.32);
+    shape.bezierCurveTo(0.7, 1.28, 0.86, 1.06, 0.88, 0.82);
+    shape.bezierCurveTo(0.9, 0.48, 0.79, 0.14, 0.62, -0.18);
+    shape.bezierCurveTo(0.46, -0.47, 0.4, -0.74, 0.5, -0.95);
+    shape.quadraticCurveTo(0.24, -1.14, -0.02, -1.14);
+    shape.quadraticCurveTo(-0.24, -1.12, -0.4, -1.05);
+
+    const geometry = new THREE.ExtrudeGeometry(shape, {
+      depth: 0.22,
+      steps: 1,
+      bevelEnabled: true,
+      bevelSegments: 4,
+      bevelSize: 0.04,
+      bevelThickness: 0.05,
+      curveSegments: 24,
+    });
+
+    geometry.center();
+    geometry.rotateX(-Math.PI / 2);
+    geometry.translate(0, 0.03, 0);
+    return geometry;
+  }, []);
+
+  const toes: { pos: [number, number, number]; r: number; scale: [number, number, number] }[] = [
+    // Big toe to pinky, with slight asymmetry to avoid a robotic look.
+    { pos: [0.34, 0.1, 1.06], r: 0.13, scale: [1.2, 0.75, 1.1] },
+    { pos: [0.12, 0.1, 1.16], r: 0.11, scale: [1.1, 0.72, 1.0] },
+    { pos: [-0.1, 0.1, 1.2], r: 0.1, scale: [1.0, 0.7, 0.95] },
+    { pos: [-0.3, 0.09, 1.14], r: 0.09, scale: [0.95, 0.68, 0.9] },
+    { pos: [-0.46, 0.08, 1.02], r: 0.08, scale: [0.9, 0.65, 0.86] },
   ];
 
   return (
     <>
       {/* Main foot body */}
-      <mesh scale={[1.05, 0.3, 2.1]}>
-        <sphereGeometry args={[1, 20, 12]} />
+      <mesh geometry={footGeometry}>
         <meshBasicMaterial color={FILL_COLOR} transparent opacity={0.1} />
       </mesh>
-      <mesh scale={[1.05, 0.3, 2.1]}>
-        <sphereGeometry args={[1, 20, 12]} />
+      <mesh geometry={footGeometry}>
         <meshBasicMaterial color={WIRE_COLOR} wireframe transparent opacity={0.45} />
       </mesh>
 
-      {/* Heel supplement */}
-      <mesh position={[0, 0, -1.06]} scale={[0.82, 0.38, 0.82]}>
+      {/* Heel dome for roundness */}
+      <mesh position={[0.02, 0.05, -0.84]} scale={[0.6, 0.38, 0.5]}>
         <sphereGeometry args={[1, 16, 10]} />
         <meshBasicMaterial color={FILL_COLOR} transparent opacity={0.1} />
       </mesh>
-      <mesh position={[0, 0, -1.06]} scale={[0.82, 0.38, 0.82]}>
+      <mesh position={[0.02, 0.05, -0.84]} scale={[0.6, 0.38, 0.5]}>
         <sphereGeometry args={[1, 16, 10]} />
         <meshBasicMaterial color={WIRE_COLOR} wireframe transparent opacity={0.4} />
       </mesh>
 
-      {/* Ball of foot (wider at front) */}
-      <mesh position={[0, 0.02, 0.88]} scale={[1.1, 0.34, 0.72]}>
+      {/* Ball of foot */}
+      <mesh position={[0.03, 0.05, 0.7]} scale={[0.95, 0.28, 0.58]}>
         <sphereGeometry args={[1, 16, 10]} />
         <meshBasicMaterial color={FILL_COLOR} transparent opacity={0.1} />
       </mesh>
-      <mesh position={[0, 0.02, 0.88]} scale={[1.1, 0.34, 0.72]}>
+      <mesh position={[0.03, 0.05, 0.7]} scale={[0.95, 0.28, 0.58]}>
         <sphereGeometry args={[1, 16, 10]} />
         <meshBasicMaterial color={WIRE_COLOR} wireframe transparent opacity={0.4} />
       </mesh>
@@ -51,11 +79,11 @@ const FootBody = () => {
       {/* Toes */}
       {toes.map((toe, i) => (
         <group key={i}>
-          <mesh position={toe.pos}>
+          <mesh position={toe.pos} scale={toe.scale}>
             <sphereGeometry args={[toe.r, 10, 8]} />
             <meshBasicMaterial color={FILL_COLOR} transparent opacity={0.1} />
           </mesh>
-          <mesh position={toe.pos}>
+          <mesh position={toe.pos} scale={toe.scale}>
             <sphereGeometry args={[toe.r, 10, 8]} />
             <meshBasicMaterial color={WIRE_COLOR} wireframe transparent opacity={0.45} />
           </mesh>
@@ -125,12 +153,12 @@ const ScanPlane = ({ onMeasurement, onScanComplete }: ScanPlaneProps) => {
       {/* Wide semi-transparent plane */}
       <mesh ref={meshRef} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[3.5, 3.5]} />
-        <meshBasicMaterial color="#06B6D4" transparent opacity={0.2} side={THREE.DoubleSide} />
+        <meshBasicMaterial color="#8A7BFF" transparent opacity={0.2} side={THREE.DoubleSide} />
       </mesh>
       {/* Bright thin laser line */}
       <mesh ref={glowRef} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[3.5, 0.04]} />
-        <meshBasicMaterial color="#06B6D4" transparent opacity={0.95} side={THREE.DoubleSide} />
+        <meshBasicMaterial color="#8A7BFF" transparent opacity={0.95} side={THREE.DoubleSide} />
       </mesh>
     </>
   );
@@ -176,13 +204,13 @@ interface FootScanViewerProps {
 const FootScanViewer = ({ mode, onMeasurement, onScanComplete, style }: FootScanViewerProps) => (
   <Canvas
     gl={{ alpha: true, antialias: true }}
-    camera={{ position: [0, 1.2, 3.9], fov: 50 }}
+    camera={{ position: [0.1, 1.3, 3.5], fov: 46 }}
     style={{ background: "transparent", width: "100%", height: "100%", ...style }}
     onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}
   >
     <ambientLight intensity={0.4} />
-    <pointLight position={[2, 4, 2]} intensity={1.2} color="#4F46E5" />
-    <pointLight position={[-2, -1, 2]} intensity={0.6} color="#06B6D4" />
+    <pointLight position={[2, 4, 2]} intensity={1.2} color="#5B6EE1" />
+    <pointLight position={[-2, -1, 2]} intensity={0.6} color="#8A7BFF" />
     <RotatingFoot
       scanning={mode === "scanning"}
       onMeasurement={onMeasurement}

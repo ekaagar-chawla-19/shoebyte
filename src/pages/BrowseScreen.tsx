@@ -41,10 +41,10 @@ const ShoeSilhouette = () => (
 
 // ── Category gradient map ─────────────────────────────────────────────────────
 const CAT_GRADIENT: Record<string, string> = {
-  Running:  "linear-gradient(135deg, #4F46E5 0%, #06B6D4 100%)",
-  Casual:   "linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%)",
-  Sport:    "linear-gradient(135deg, #06B6D4 0%, #0891B2 100%)",
-  Training: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%)",
+  Running:  "linear-gradient(135deg, #5B6EE1 0%, #8A7BFF 100%)",
+  Casual:   "linear-gradient(135deg, #7C82D9 0%, #5B6EE1 100%)",
+  Sport:    "linear-gradient(135deg, #8A7BFF 0%, #7C82D9 100%)",
+  Training: "linear-gradient(135deg, #5B6EE1 0%, #7C82D9 100%)",
 };
 
 // ── Product catalog ───────────────────────────────────────────────────────────
@@ -96,11 +96,11 @@ const ShoeCard = ({ shoe, idx }: { shoe: typeof SHOES[0]; idx: number }) => {
         <div className="flex items-center gap-2">
           <span
             className="text-[9px] px-1.5 py-0.5 rounded-full font-semibold"
-            style={{ background: "rgba(79,70,229,0.18)", color: "#818CF8" }}
+            style={{ background: "rgba(91,110,225,0.18)", color: "#7C82D9" }}
           >
             {shoe.category}
           </span>
-          <span className="flex items-center gap-0.5 text-[9px]" style={{ color: "#06B6D4" }}>
+          <span className="flex items-center gap-0.5 text-[9px]" style={{ color: "#8A7BFF" }}>
             <Star className="w-2.5 h-2.5 fill-current" />
             {shoe.rating}
           </span>
@@ -115,8 +115,8 @@ const ShoeCard = ({ shoe, idx }: { shoe: typeof SHOES[0]; idx: number }) => {
             onClick={() => setAdded(true)}
             className="flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1.5 rounded-lg"
             style={{
-              background: added ? "rgba(6,182,212,0.2)" : "linear-gradient(135deg, #4F46E5, #06B6D4)",
-              color: added ? "#06B6D4" : "white",
+              background: added ? "rgba(138,123,255,0.2)" : "linear-gradient(135deg, #5B6EE1, #8A7BFF)",
+              color: added ? "#8A7BFF" : "white",
             }}
           >
             <ShoppingCart className="w-3 h-3" />
@@ -166,11 +166,11 @@ const BrowseScreen = () => {
               src={shoebyteLogo}
               alt="ShoeByte"
               className="w-7 h-7 rounded-xl"
-              style={{ border: "1.5px solid #4F46E5", boxShadow: "0 0 8px rgba(79,70,229,0.45)" }}
+              style={{ border: "1.5px solid #5B6EE1", boxShadow: "0 0 8px rgba(91,110,225,0.45)" }}
             />
             <div>
               <p className="font-display font-bold text-foreground text-xs leading-none">ShoeByte</p>
-              <p className="text-[9px] italic leading-none mt-0.5" style={{ color: "#06B6D4" }}>No Size Fits All</p>
+              <p className="text-[9px] italic leading-none mt-0.5" style={{ color: "#8A7BFF" }}>No Size Fits All</p>
             </div>
           </div>
         </motion.div>
@@ -204,7 +204,7 @@ const BrowseScreen = () => {
               className="px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all"
               style={
                 activeCategory === cat
-                  ? { background: "linear-gradient(135deg, #4F46E5, #06B6D4)", color: "white", boxShadow: "0 0 14px rgba(79,70,229,0.4)" }
+                  ? { background: "linear-gradient(135deg, #5B6EE1, #8A7BFF)", color: "white", boxShadow: "0 0 14px rgba(91,110,225,0.4)" }
                   : { background: "hsl(var(--muted))", color: "hsl(var(--muted-foreground))" }
               }
             >
