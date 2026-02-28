@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Camera, Upload, ArrowLeft } from "lucide-react";
 import MobileLayout from "@/components/MobileLayout";
 import GeometricBackground from "@/components/GeometricBackground";
+import shoebyteLogo from "@/assets/shoebyte-logo.png";
 
 const NewScan = () => {
   const navigate = useNavigate();
@@ -11,16 +12,33 @@ const NewScan = () => {
     <MobileLayout>
       <GeometricBackground />
       <div className="relative z-10 px-6 pt-14 pb-8 safe-area-top safe-area-bottom min-h-screen flex flex-col">
-        {/* Back */}
-        <motion.button
+        {/* Header */}
+        <motion.div
+          className="flex items-center justify-between mb-8"
           initial={{ opacity: 0, x: -10 }}
           animate={{ opacity: 1, x: 0 }}
-          onClick={() => navigate("/dashboard")}
-          className="flex items-center gap-2 text-muted-foreground mb-8"
         >
-          <ArrowLeft className="w-5 h-5" />
-          <span className="text-sm">Back</span>
-        </motion.button>
+          <button
+            onClick={() => navigate("/dashboard")}
+            className="flex items-center gap-2 text-muted-foreground"
+          >
+            <ArrowLeft className="w-5 h-5" />
+            <span className="text-sm">Back</span>
+          </button>
+          {/* ShoeByte mini brand */}
+          <div className="flex items-center gap-1.5">
+            <img
+              src={shoebyteLogo}
+              alt="ShoeByte"
+              className="w-7 h-7 rounded-xl"
+              style={{ border: "1.5px solid #4F46E5", boxShadow: "0 0 8px rgba(79,70,229,0.45)" }}
+            />
+            <div>
+              <p className="font-display font-bold text-foreground text-xs leading-none">ShoeByte</p>
+              <p className="text-[9px] italic leading-none mt-0.5" style={{ color: "#06B6D4" }}>No Size Fits All</p>
+            </div>
+          </div>
+        </motion.div>
 
         <motion.div
           className="flex-1 flex flex-col items-center justify-center text-center"

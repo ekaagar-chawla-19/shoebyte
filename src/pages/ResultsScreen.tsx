@@ -1,80 +1,126 @@
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { CheckCircle, ShoppingBag, RotateCcw, ArrowRight } from "lucide-react";
+import { ShoppingBag, RotateCcw, ArrowRight } from "lucide-react";
 import MobileLayout from "@/components/MobileLayout";
 import GeometricBackground from "@/components/GeometricBackground";
+import FootScanViewer from "@/components/FootScanViewer";
+import shoebyteLogo from "@/assets/shoebyte-logo.png";
 
 const ResultsScreen = () => {
   const navigate = useNavigate();
 
-  const fitData = [
-    { label: "Length", value: "26.5 cm", score: 95 },
-    { label: "Width", value: "9.8 cm", score: 88 },
-    { label: "Arch", value: "Medium", score: 92 },
-    { label: "Volume", value: "Standard", score: 90 },
+  const measurements = [
+    { label: "Right foot",   value: "27.3 cm" },
+    { label: "Left foot",    value: "26.9 cm" },
+    { label: "Width",        value: "Wide" },
+    { label: "Arch",         value: "Medium" },
+    { label: "Fit profile",  value: "Athletic Wide" },
   ];
 
   return (
     <MobileLayout>
       <GeometricBackground />
-      <div className="relative z-10 px-6 pt-14 pb-8 safe-area-top safe-area-bottom min-h-screen flex flex-col">
+      <div className="relative z-10 px-6 pt-12 pb-8 safe-area-top safe-area-bottom min-h-screen flex flex-col">
+
         {/* Header */}
         <motion.div
-          className="text-center mb-8"
+          className="flex items-center justify-between mb-4"
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <motion.div
-            className="w-16 h-16 rounded-full gradient-primary mx-auto mb-4 flex items-center justify-center glow-primary"
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ type: "spring", delay: 0.2 }}
-          >
-            <CheckCircle className="w-8 h-8 text-primary-foreground" />
-          </motion.div>
-          <h1 className="text-2xl font-display font-bold text-foreground">Scan Complete!</h1>
-          <p className="text-sm text-muted-foreground mt-1">Here's your foot profile</p>
+          <div>
+            <h1 className="text-xl font-display font-bold text-foreground">Your Fit Profile</h1>
+            <p className="text-xs text-muted-foreground">Scan complete — results below</p>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <img src={shoebyteLogo} alt="ShoeByte" className="w-7 h-7 rounded-xl"
+              style={{ border: "1.5px solid #4F46E5", boxShadow: "0 0 8px rgba(79,70,229,0.45)" }} />
+            <div>
+              <p className="font-display font-bold text-foreground text-xs leading-none">ShoeByte</p>
+              <p className="text-[9px] italic leading-none mt-0.5" style={{ color: "#06B6D4" }}>No Size Fits All</p>
+            </div>
+          </div>
         </motion.div>
 
-        {/* Overall Score */}
+        {/* Rotating 3D foot model */}
         <motion.div
-          className="rounded-2xl gradient-card geometric-border p-6 mb-6 text-center"
+          className="relative rounded-2xl overflow-hidden mb-5"
+          style={{ height: 210, background: "rgba(10,10,20,0.6)", border: "1px solid rgba(79,70,229,0.2)" }}
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.3 }}
+          transition={{ delay: 0.15 }}
         >
-          <p className="text-sm text-muted-foreground mb-2">Recommended Size</p>
-          <p className="text-5xl font-display font-bold gradient-primary-text">US 10</p>
-          <p className="text-sm text-muted-foreground mt-2">EU 43 · UK 9</p>
+          {/* Ambient glow corners */}
+          <div className="absolute top-0 left-0 w-24 h-24 rounded-full"
+            style={{ background: "rgba(79,70,229,0.12)", filter: "blur(24px)" }} />
+          <div className="absolute bottom-0 right-0 w-24 h-24 rounded-full"
+            style={{ background: "rgba(6,182,212,0.1)", filter: "blur(24px)" }} />
+
+          <FootScanViewer mode="results" style={{ width: "100%", height: "100%" }} />
+
+          {/* "Scan complete" chip */}
+          <div
+            className="absolute top-3 right-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full"
+            style={{ background: "rgba(0,0,0,0.65)", backdropFilter: "blur(6px)", border: "1px solid rgba(6,182,212,0.4)" }}
+          >
+            <div className="w-1.5 h-1.5 rounded-full bg-cyan-400" style={{ boxShadow: "0 0 6px #06B6D4" }} />
+            <span className="text-[9px] font-mono" style={{ color: "#06B6D4" }}>Scan complete</span>
+          </div>
         </motion.div>
 
-        {/* Fit Metrics */}
+        {/* Results card — gradient border */}
         <motion.div
-          className="space-y-3 mb-8"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4 }}
+          className="rounded-2xl mb-6"
+          style={{ padding: "1.5px", background: "linear-gradient(135deg, #4F46E5, #06B6D4, #7C3AED)" }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
         >
-          {fitData.map((item, i) => (
-            <motion.div
-              key={item.label}
-              className="rounded-xl gradient-card geometric-border p-4 flex items-center justify-between"
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.5 + i * 0.1 }}
-            >
-              <div>
-                <p className="text-sm font-semibold text-foreground">{item.label}</p>
-                <p className="text-xs text-muted-foreground">{item.value}</p>
+          <div className="rounded-2xl p-5" style={{ background: "hsl(var(--card))" }}>
+            <h2 className="text-sm font-display font-semibold text-muted-foreground uppercase tracking-wider mb-4">
+              Measurements
+            </h2>
+            <div className="space-y-3">
+              {measurements.map(({ label, value }, i) => (
+                <motion.div
+                  key={label}
+                  className="flex items-center justify-between"
+                  initial={{ opacity: 0, x: -16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.4 + i * 0.08 }}
+                >
+                  <span className="text-sm text-muted-foreground">{label}</span>
+                  <span
+                    className="text-sm font-display font-bold"
+                    style={
+                      label === "Fit profile"
+                        ? { background: "linear-gradient(135deg, #4F46E5, #06B6D4)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }
+                        : { color: "hsl(var(--foreground))" }
+                    }
+                  >
+                    {value}
+                  </span>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Fit score bar */}
+            <div className="mt-4 pt-4 border-t border-border">
+              <div className="flex items-center justify-between mb-1.5">
+                <span className="text-xs text-muted-foreground">Overall Fit Score</span>
+                <span className="text-sm font-bold" style={{ color: "#06B6D4" }}>87 / 100</span>
               </div>
-              <div className="flex items-center gap-2">
-                <div className="w-16 h-1.5 rounded-full bg-muted overflow-hidden">
-                  <div className="h-full rounded-full gradient-primary" style={{ width: `${item.score}%` }} />
-                </div>
-                <span className="text-xs font-semibold text-primary">{item.score}%</span>
+              <div className="h-2 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.08)" }}>
+                <motion.div
+                  className="h-full rounded-full"
+                  style={{ background: "linear-gradient(90deg, #4F46E5, #06B6D4)" }}
+                  initial={{ width: "0%" }}
+                  animate={{ width: "87%" }}
+                  transition={{ delay: 0.8, duration: 1, ease: "easeOut" }}
+                />
               </div>
-            </motion.div>
-          ))}
+            </div>
+          </div>
         </motion.div>
 
         {/* Actions */}
@@ -82,22 +128,24 @@ const ResultsScreen = () => {
           <motion.button
             whileTap={{ scale: 0.97 }}
             onClick={() => navigate("/browse?mode=recommendations")}
-            className="w-full rounded-2xl gradient-primary glow-primary p-4 flex items-center justify-center gap-3 text-primary-foreground font-display font-semibold"
+            className="w-full rounded-2xl p-4 flex items-center justify-center gap-3 text-white font-display font-semibold"
+            style={{ background: "linear-gradient(135deg, #4F46E5, #06B6D4)", boxShadow: "0 0 20px rgba(79,70,229,0.35)" }}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8 }}
+            transition={{ delay: 0.85 }}
           >
             <ShoppingBag className="w-5 h-5" />
-            Shop Recommendations
+            Find My Shoes
             <ArrowRight className="w-4 h-4" />
           </motion.button>
+
           <motion.button
             whileTap={{ scale: 0.97 }}
             onClick={() => navigate("/new-scan")}
             className="w-full rounded-2xl gradient-card geometric-border p-4 flex items-center justify-center gap-2 text-foreground font-display font-semibold text-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.9 }}
+            transition={{ delay: 0.95 }}
           >
             <RotateCcw className="w-4 h-4" />
             Scan Again

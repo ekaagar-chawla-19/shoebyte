@@ -1,8 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @layer base {
   :root {
@@ -189,4 +189,70 @@
 
 .animate-grid-sweep {
   animation: grid-sweep 3s linear infinite;
+}
+
+@keyframes foot-scan {
+  0% { top: 5px; opacity: 0; }
+  8% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { top: 140px; opacity: 0; }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+}
+
+@keyframes label-fade-in {
+  from { opacity: 0; transform: translateX(-4px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes logo-glow-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50% { opacity: 0.75; transform: scale(1.12); }
+}
+
+.animate-foot-scan {
+  animation: foot-scan 2s ease-in-out infinite;
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+.animate-label-fade {
+  animation: label-fade-in 0.5s ease-out forwards;
+}
+
+.animate-logo-glow-pulse {
+  animation: logo-glow-pulse 2s ease-in-out infinite;
+}
+
+@keyframes border-breathe {
+  0%, 100% { border-color: rgba(6,182,212,0.35); box-shadow: 0 0 0 0 rgba(6,182,212,0); }
+  50% { border-color: rgba(6,182,212,0.85); box-shadow: 0 0 22px rgba(6,182,212,0.2); }
+}
+
+@keyframes ping-in {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes measurement-slide {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-border-breathe {
+  animation: border-breathe 2.5s ease-in-out infinite;
+}
+
+.animate-ping-in {
+  animation: ping-in 0.45s ease-out forwards;
+}
+
+.animate-measurement-slide {
+  animation: measurement-slide 0.4s ease-out forwards;
 }

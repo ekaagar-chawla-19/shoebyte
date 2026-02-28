@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { ArrowLeft, Bell, Moon, Vibrate, Globe, Shield, HelpCircle, Info, Trash2, Download } from "lucide-react";
 import MobileLayout from "@/components/MobileLayout";
 import GeometricBackground from "@/components/GeometricBackground";
+import shoebyteLogo from "@/assets/shoebyte-logo.png";
 
 const SettingsScreen = () => {
   const navigate = useNavigate();
@@ -22,17 +23,32 @@ const SettingsScreen = () => {
       <GeometricBackground />
       <div className="relative z-10 px-6 pt-14 pb-8 safe-area-top safe-area-bottom min-h-screen">
         <motion.div
-          className="flex items-center gap-3 mb-8"
+          className="flex items-center justify-between mb-8"
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <button
-            onClick={() => navigate("/dashboard")}
-            className="w-10 h-10 rounded-full bg-muted flex items-center justify-center"
-          >
-            <ArrowLeft className="w-5 h-5 text-foreground" />
-          </button>
-          <h1 className="text-xl font-display font-bold text-foreground">Settings</h1>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => navigate("/dashboard")}
+              className="w-10 h-10 rounded-full bg-muted flex items-center justify-center"
+            >
+              <ArrowLeft className="w-5 h-5 text-foreground" />
+            </button>
+            <h1 className="text-xl font-display font-bold text-foreground">Settings</h1>
+          </div>
+          {/* ShoeByte mini brand */}
+          <div className="flex items-center gap-1.5">
+            <img
+              src={shoebyteLogo}
+              alt="ShoeByte"
+              className="w-7 h-7 rounded-xl"
+              style={{ border: "1.5px solid #4F46E5", boxShadow: "0 0 8px rgba(79,70,229,0.45)" }}
+            />
+            <div>
+              <p className="font-display font-bold text-foreground text-xs leading-none">ShoeByte</p>
+              <p className="text-[9px] italic leading-none mt-0.5" style={{ color: "#06B6D4" }}>No Size Fits All</p>
+            </div>
+          </div>
         </motion.div>
 
         {/* Quick Toggles */}

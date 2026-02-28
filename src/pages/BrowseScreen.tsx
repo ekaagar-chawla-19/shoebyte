@@ -1,137 +1,229 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { useNavigate, useSearchParams } from "react-router-dom";
-import { ArrowLeft, Heart, Star } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { ArrowLeft, Star, ShoppingCart } from "lucide-react";
 import MobileLayout from "@/components/MobileLayout";
 import GeometricBackground from "@/components/GeometricBackground";
+import shoebyteLogo from "@/assets/shoebyte-logo.png";
 
-const categories = ["All", "Running", "Casual", "Training", "Walking", "Basketball"];
+// ── Shoe SVG silhouette (right side profile) ──────────────────────────────────
+const ShoeSilhouette = () => (
+  <svg width="110" height="60" viewBox="0 0 110 60" fill="none" className="opacity-65">
+    {/* Sole */}
+    <path
+      d="M 6 46 C 6 46 24 49 54 49 C 74 49 90 47 102 44 L 102 48 C 90 51 74 53 54 53 C 24 53 6 50 6 50 Z"
+      fill="white" fillOpacity="0.35"
+    />
+    {/* Upper body */}
+    <path
+      d="M 10 46 C 16 42 20 33 20 28 C 20 20 24 13 38 11 C 52 9 64 11 74 16 C 84 21 92 28 94 36 C 96 40 97 44 97 44 L 10 46 Z"
+      fill="white" fillOpacity="0.18"
+    />
+    {/* Upper outline */}
+    <path
+      d="M 10 46 C 16 42 20 33 20 28 C 20 20 24 13 38 11 C 52 9 64 11 74 16 C 84 21 92 28 94 36 C 96 40 97 44 97 44"
+      stroke="white" strokeWidth="1.5" strokeLinecap="round" fill="none" opacity="0.65"
+    />
+    {/* Toe cap */}
+    <path
+      d="M 10 46 C 8 41 7 37 8 32 C 9 26 13 19 20 28"
+      stroke="white" strokeWidth="1.2" fill="none" opacity="0.5"
+    />
+    {/* Lace lines */}
+    <line x1="37" y1="20" x2="58" y2="20" stroke="white" strokeWidth="1" opacity="0.4" />
+    <line x1="35" y1="25" x2="56" y2="25" stroke="white" strokeWidth="1" opacity="0.4" />
+    <line x1="33" y1="30" x2="54" y2="30" stroke="white" strokeWidth="1" opacity="0.4" />
+    {/* SB logo circle */}
+    <circle cx="78" cy="32" r="6" stroke="white" strokeWidth="0.8" fill="none" opacity="0.45" />
+    <text x="78" y="35.5" textAnchor="middle" fontSize="5.5" fill="white" opacity="0.5" fontFamily="sans-serif" fontWeight="bold">SB</text>
+  </svg>
+);
 
-const shoes = [
-  { id: 1, name: "AeroStride Pro", brand: "Nike", price: 189, rating: 4.8, fit: 96, category: "Running", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200&h=200&fit=crop" },
-  { id: 2, name: "CloudWalk Elite", brand: "Adidas", price: 159, rating: 4.6, fit: 92, category: "Casual", img: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=200&h=200&fit=crop" },
-  { id: 3, name: "FlexMotion X", brand: "Nike", price: 219, rating: 4.9, fit: 94, category: "Training", img: "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=200&h=200&fit=crop" },
-  { id: 4, name: "UrbanGlide", brand: "New Balance", price: 129, rating: 4.5, fit: 89, category: "Walking", img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=200&h=200&fit=crop" },
-  { id: 5, name: "CourtBlaze", brand: "Jordan", price: 199, rating: 4.7, fit: 91, category: "Basketball", img: "https://images.unsplash.com/photo-1556906781-9a412961c28c?w=200&h=200&fit=crop" },
-  { id: 6, name: "TrailRunner Max", brand: "Asics", price: 175, rating: 4.4, fit: 87, category: "Running", img: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=200&h=200&fit=crop" },
+// ── Category gradient map ─────────────────────────────────────────────────────
+const CAT_GRADIENT: Record<string, string> = {
+  Running:  "linear-gradient(135deg, #4F46E5 0%, #06B6D4 100%)",
+  Casual:   "linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%)",
+  Sport:    "linear-gradient(135deg, #06B6D4 0%, #0891B2 100%)",
+  Training: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%)",
+};
+
+// ── Product catalog ───────────────────────────────────────────────────────────
+const SHOES = [
+  { id:  1, name: "SB Velocity Pro",    category: "Running",  price: 1899, rating: 4.9 },
+  { id:  2, name: "SB PaceRunner X",    category: "Running",  price: 1749, rating: 4.7 },
+  { id:  3, name: "SB Marathon Elite",  category: "Running",  price: 2099, rating: 4.8 },
+  { id:  4, name: "SB CloudStride",     category: "Casual",   price: 1599, rating: 4.7 },
+  { id:  5, name: "SB UrbanStep",       category: "Casual",   price: 1449, rating: 4.6 },
+  { id:  6, name: "SB DailyComfort",    category: "Casual",   price: 1299, rating: 4.5 },
+  { id:  7, name: "SB TerraFlex",       category: "Sport",    price: 1799, rating: 4.8 },
+  { id:  8, name: "SB CourtPro",        category: "Sport",    price: 1699, rating: 4.7 },
+  { id:  9, name: "SB AgileX",          category: "Sport",    price: 1849, rating: 4.9 },
+  { id: 10, name: "SB FlexTrainer",     category: "Training", price: 1549, rating: 4.6 },
+  { id: 11, name: "SB PowerLift Pro",   category: "Training", price: 1649, rating: 4.7 },
+  { id: 12, name: "SB CoreDrive",       category: "Training", price: 1499, rating: 4.5 },
 ];
 
+const CATEGORIES = ["All", "Running", "Casual", "Sport", "Training"];
+
+// ── Shoe card ─────────────────────────────────────────────────────────────────
+const ShoeCard = ({ shoe, idx }: { shoe: typeof SHOES[0]; idx: number }) => {
+  const [added, setAdded] = useState(false);
+
+  return (
+    <motion.div
+      className="rounded-2xl overflow-hidden geometric-border flex flex-col"
+      style={{ background: "hsl(var(--card))" }}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.05 * idx }}
+    >
+      {/* Gradient header with shoe silhouette */}
+      <div
+        className="h-[110px] flex items-center justify-center relative overflow-hidden"
+        style={{ background: CAT_GRADIENT[shoe.category] }}
+      >
+        <ShoeSilhouette />
+        {/* SB watermark */}
+        <div className="absolute bottom-2 right-2 opacity-30">
+          <span className="text-[9px] font-bold text-white tracking-widest">SHOEBYTE</span>
+        </div>
+      </div>
+
+      {/* Details */}
+      <div className="p-3 flex flex-col gap-1.5 flex-1">
+        <p className="font-display font-semibold text-sm text-foreground leading-tight">{shoe.name}</p>
+
+        <div className="flex items-center gap-2">
+          <span
+            className="text-[9px] px-1.5 py-0.5 rounded-full font-semibold"
+            style={{ background: "rgba(79,70,229,0.18)", color: "#818CF8" }}
+          >
+            {shoe.category}
+          </span>
+          <span className="flex items-center gap-0.5 text-[9px]" style={{ color: "#06B6D4" }}>
+            <Star className="w-2.5 h-2.5 fill-current" />
+            {shoe.rating}
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between mt-auto pt-1">
+          <span className="text-sm font-bold text-foreground">
+            {shoe.price.toLocaleString("no-NO")} NOK
+          </span>
+          <motion.button
+            whileTap={{ scale: 0.95 }}
+            onClick={() => setAdded(true)}
+            className="flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1.5 rounded-lg"
+            style={{
+              background: added ? "rgba(6,182,212,0.2)" : "linear-gradient(135deg, #4F46E5, #06B6D4)",
+              color: added ? "#06B6D4" : "white",
+            }}
+          >
+            <ShoppingCart className="w-3 h-3" />
+            {added ? "Added" : "Add"}
+          </motion.button>
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
+// ── Browse Screen ─────────────────────────────────────────────────────────────
 const BrowseScreen = () => {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const isRecommendations = searchParams.get("mode") === "recommendations";
   const [activeCategory, setActiveCategory] = useState("All");
-  const [liked, setLiked] = useState<Set<number>>(new Set());
 
-  const filtered = activeCategory === "All" ? shoes : shoes.filter((s) => s.category === activeCategory);
+  const filtered = activeCategory === "All"
+    ? SHOES
+    : SHOES.filter((s) => s.category === activeCategory);
 
   return (
     <MobileLayout>
       <GeometricBackground />
       <div className="relative z-10 px-5 pt-14 pb-8 safe-area-top safe-area-bottom min-h-screen">
+
         {/* Header */}
         <motion.div
-          className="flex items-center gap-3 mb-6"
+          className="flex items-center justify-between mb-6"
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <button
-            onClick={() => navigate(isRecommendations ? "/results" : "/dashboard")}
-            className="w-10 h-10 rounded-full bg-muted flex items-center justify-center"
-          >
-            <ArrowLeft className="w-5 h-5 text-foreground" />
-          </button>
-          <div>
-            <h1 className="text-xl font-display font-bold text-foreground">
-              {isRecommendations ? "Recommended" : "Browse Shoes"}
-            </h1>
-            <p className="text-xs text-muted-foreground">
-              {isRecommendations ? "Based on your fit profile" : "Explore our collection"}
-            </p>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => navigate("/dashboard")}
+              className="w-10 h-10 rounded-full bg-muted flex items-center justify-center"
+            >
+              <ArrowLeft className="w-5 h-5 text-foreground" />
+            </button>
+            <div>
+              <h1 className="text-xl font-display font-bold text-foreground">Browse Shoes</h1>
+              <p className="text-xs text-muted-foreground">ShoeByte original collection</p>
+            </div>
+          </div>
+          {/* Mini brand */}
+          <div className="flex items-center gap-1.5">
+            <img
+              src={shoebyteLogo}
+              alt="ShoeByte"
+              className="w-7 h-7 rounded-xl"
+              style={{ border: "1.5px solid #4F46E5", boxShadow: "0 0 8px rgba(79,70,229,0.45)" }}
+            />
+            <div>
+              <p className="font-display font-bold text-foreground text-xs leading-none">ShoeByte</p>
+              <p className="text-[9px] italic leading-none mt-0.5" style={{ color: "#06B6D4" }}>No Size Fits All</p>
+            </div>
           </div>
         </motion.div>
 
         {/* Banner */}
         <motion.div
-          className="rounded-2xl gradient-vivid p-5 mb-6 relative overflow-hidden"
+          className="rounded-2xl gradient-vivid p-5 mb-5 relative overflow-hidden"
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
         >
           <div className="absolute top-2 right-2 w-20 h-20 rounded-full border border-primary-foreground/10" />
-          <div className="absolute -bottom-3 -right-3 w-24 h-24 rounded-full border border-primary-foreground/10" />
           <p className="font-display font-bold text-primary-foreground text-lg relative z-10">
-            {isRecommendations ? "96% Match" : "New Arrivals"}
+            Original Collection
           </p>
           <p className="text-primary-foreground/70 text-xs relative z-10">
-            {isRecommendations ? "We found 6 shoes perfect for your feet" : "Fresh styles just dropped"}
+            {SHOES.length} styles — engineered for your exact fit
           </p>
         </motion.div>
 
-        {/* Categories */}
+        {/* Category filter */}
         <motion.div
-          className="flex gap-2 mb-6 overflow-x-auto pb-2 scrollbar-none"
+          className="flex gap-2 mb-5 overflow-x-auto pb-1 scrollbar-none"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.2 }}
+          transition={{ delay: 0.15 }}
         >
-          {categories.map((cat) => (
+          {CATEGORIES.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
+              className="px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all"
+              style={
                 activeCategory === cat
-                  ? "gradient-primary text-primary-foreground glow-primary"
-                  : "bg-muted text-muted-foreground"
-              }`}
+                  ? { background: "linear-gradient(135deg, #4F46E5, #06B6D4)", color: "white", boxShadow: "0 0 14px rgba(79,70,229,0.4)" }
+                  : { background: "hsl(var(--muted))", color: "hsl(var(--muted-foreground))" }
+              }
             >
               {cat}
             </button>
           ))}
         </motion.div>
 
-        {/* Products */}
-        <div className="space-y-3">
+        {/* Products grid */}
+        <motion.div
+          className="grid grid-cols-2 gap-3"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.2 }}
+        >
           {filtered.map((shoe, i) => (
-            <motion.div
-              key={shoe.id}
-              className="rounded-2xl gradient-card geometric-border p-3 flex gap-4 items-center"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 + i * 0.08 }}
-            >
-              <div className="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 geometric-border-bright">
-                <img src={shoe.img} alt={shoe.name} className="w-full h-full object-cover" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-start justify-between">
-                  <div>
-                    <p className="font-display font-semibold text-foreground text-sm">{shoe.name}</p>
-                    <p className="text-xs text-muted-foreground">{shoe.brand}</p>
-                  </div>
-                  <button
-                    onClick={() => setLiked((prev) => {
-                      const next = new Set(prev);
-                      next.has(shoe.id) ? next.delete(shoe.id) : next.add(shoe.id);
-                      return next;
-                    })}
-                  >
-                    <Heart className={`w-4 h-4 ${liked.has(shoe.id) ? "fill-primary text-primary" : "text-muted-foreground"}`} />
-                  </button>
-                </div>
-                <div className="flex items-center gap-3 mt-2">
-                  <span className="text-sm font-bold text-foreground">${shoe.price}</span>
-                  <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                    <Star className="w-3 h-3 fill-secondary text-secondary" />
-                    {shoe.rating}
-                  </span>
-                  {isRecommendations && (
-                    <span className="text-xs font-semibold text-primary">{shoe.fit}% fit</span>
-                  )}
-                </div>
-              </div>
-            </motion.div>
+            <ShoeCard key={shoe.id} shoe={shoe} idx={i} />
           ))}
-        </div>
+        </motion.div>
       </div>
     </MobileLayout>
   );

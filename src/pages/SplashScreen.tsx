@@ -10,8 +10,8 @@ const SplashScreen = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       setShow(false);
-      setTimeout(() => navigate("/dashboard", { replace: true }), 500);
-    }, 2500);
+      setTimeout(() => navigate("/dashboard", { replace: true }), 400);
+    }, 1500);
     return () => clearTimeout(timer);
   }, [navigate]);
 
@@ -27,15 +27,16 @@ const SplashScreen = () => {
           <div className="ambient-blob w-[300px] h-[300px] bg-primary top-1/4 left-1/4 absolute animate-pulse-glow" />
           <div className="ambient-blob w-[250px] h-[250px] bg-secondary bottom-1/4 right-1/4 absolute animate-pulse-glow" style={{ animationDelay: "1s" }} />
 
-          {/* Orbiting dots */}
-          <div className="relative">
+          {/* Logo centerpiece */}
+          <div className="relative flex items-center justify-center">
+            {/* Orbiting dots */}
             <motion.div
               className="absolute inset-0 flex items-center justify-center"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3 }}
             >
-              <div className="w-40 h-40 relative">
+              <div className="w-48 h-48 relative">
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="w-2 h-2 rounded-full bg-primary animate-orbit" />
                 </div>
@@ -45,10 +46,23 @@ const SplashScreen = () => {
               </div>
             </motion.div>
 
+            {/* Pulsing glow ring behind logo */}
+            <div
+              className="absolute rounded-3xl animate-logo-glow-pulse"
+              style={{
+                width: 156,
+                height: 156,
+                background: "linear-gradient(135deg, #4F46E5, #06B6D4)",
+                filter: "blur(18px)",
+              }}
+            />
+
+            {/* Logo — fills the rectangle */}
             <motion.img
               src={shoebyteLogo}
               alt="ShoeByte"
-              className="w-32 h-32 relative z-10 rounded-3xl"
+              className="relative z-10"
+              style={{ width: 148, height: 148, borderRadius: 32 }}
               initial={{ scale: 0.5, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ type: "spring", stiffness: 200, damping: 15 }}
@@ -56,7 +70,7 @@ const SplashScreen = () => {
           </div>
 
           <motion.h1
-            className="mt-6 text-3xl font-display font-bold gradient-primary-text"
+            className="mt-8 text-3xl font-display font-bold gradient-primary-text"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
@@ -65,10 +79,20 @@ const SplashScreen = () => {
           </motion.h1>
 
           <motion.p
-            className="mt-2 text-sm text-muted-foreground"
+            className="mt-1 text-sm italic font-medium"
+            style={{ color: "#06B6D4" }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.8 }}
+            transition={{ delay: 0.7 }}
+          >
+            No Size Fits All
+          </motion.p>
+
+          <motion.p
+            className="mt-2 text-xs text-muted-foreground"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.9 }}
           >
             Your perfect fit, powered by AI
           </motion.p>
