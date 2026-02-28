@@ -6,48 +6,48 @@
 
 @layer base {
   :root {
-    --background: 230 25% 8%;
-    --foreground: 220 20% 95%;
+    --background: 225 30% 6%;
+    --foreground: 220 25% 96%;
 
-    --card: 230 20% 12%;
-    --card-foreground: 220 20% 95%;
+    --card: 225 25% 10%;
+    --card-foreground: 220 25% 96%;
 
-    --popover: 230 20% 12%;
-    --popover-foreground: 220 20% 95%;
+    --popover: 225 25% 10%;
+    --popover-foreground: 220 25% 96%;
 
-    --primary: 258 87% 51%;
+    --primary: 252 90% 60%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 90% 56%;
+    --secondary: 200 100% 55%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 230 15% 18%;
-    --muted-foreground: 220 10% 55%;
+    --muted: 225 20% 15%;
+    --muted-foreground: 220 15% 55%;
 
-    --accent: 258 87% 51%;
+    --accent: 270 80% 65%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 230 15% 20%;
-    --input: 230 15% 20%;
-    --ring: 258 87% 51%;
+    --border: 225 20% 16%;
+    --input: 225 20% 16%;
+    --ring: 252 90% 60%;
 
     --radius: 1rem;
 
-    --glow-primary: 258 87% 51%;
-    --glow-secondary: 220 90% 56%;
-    --surface-elevated: 230 18% 15%;
+    --glow-primary: 252 90% 60%;
+    --glow-secondary: 200 100% 55%;
+    --surface-elevated: 225 22% 13%;
 
-    --sidebar-background: 230 25% 8%;
-    --sidebar-foreground: 220 20% 95%;
-    --sidebar-primary: 258 87% 51%;
+    --sidebar-background: 225 30% 6%;
+    --sidebar-foreground: 220 25% 96%;
+    --sidebar-primary: 252 90% 60%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 230 15% 18%;
-    --sidebar-accent-foreground: 220 20% 95%;
-    --sidebar-border: 230 15% 20%;
-    --sidebar-ring: 258 87% 51%;
+    --sidebar-accent: 225 20% 15%;
+    --sidebar-accent-foreground: 220 25% 96%;
+    --sidebar-border: 225 20% 16%;
+    --sidebar-ring: 252 90% 60%;
   }
 }
 
@@ -68,21 +68,37 @@
 
 @layer utilities {
   .glow-primary {
-    box-shadow: 0 0 30px -5px hsl(var(--primary) / 0.4),
-                0 0 60px -10px hsl(var(--primary) / 0.2);
+    box-shadow: 0 0 40px -5px hsl(var(--primary) / 0.5),
+                0 0 80px -15px hsl(var(--primary) / 0.25);
   }
 
   .glow-secondary {
-    box-shadow: 0 0 30px -5px hsl(var(--secondary) / 0.4),
-                0 0 60px -10px hsl(var(--secondary) / 0.2);
+    box-shadow: 0 0 40px -5px hsl(var(--secondary) / 0.5),
+                0 0 80px -15px hsl(var(--secondary) / 0.25);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 40px -5px hsl(var(--accent) / 0.5),
+                0 0 80px -15px hsl(var(--accent) / 0.25);
   }
 
   .gradient-primary {
     background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
   }
 
+  .gradient-vivid {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--secondary)));
+  }
+
   .gradient-primary-text {
     background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-vivid-text {
+    background: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--primary)), hsl(var(--accent)));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -93,14 +109,18 @@
   }
 
   .geometric-border {
-    border: 1px solid hsl(var(--primary) / 0.2);
+    border: 1px solid hsl(var(--primary) / 0.15);
+  }
+
+  .geometric-border-bright {
+    border: 1px solid hsl(var(--primary) / 0.3);
   }
 
   .ambient-blob {
     position: absolute;
     border-radius: 50%;
     filter: blur(80px);
-    opacity: 0.15;
+    opacity: 0.12;
     pointer-events: none;
   }
 
@@ -124,9 +144,27 @@
 }
 
 @keyframes scan-line {
-  0% { top: 0%; }
-  50% { top: 100%; }
-  100% { top: 0%; }
+  0% { top: 10%; opacity: 0; }
+  10% { opacity: 1; }
+  50% { top: 85%; opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 10%; opacity: 0; }
+}
+
+@keyframes scanner-ring {
+  0% { transform: scale(0.8); opacity: 0.6; }
+  50% { transform: scale(1.2); opacity: 0.2; }
+  100% { transform: scale(0.8); opacity: 0.6; }
+}
+
+@keyframes scanner-corner-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes grid-sweep {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
 }
 
 .animate-orbit {
@@ -138,5 +176,17 @@
 }
 
 .animate-scan-line {
-  animation: scan-line 2s ease-in-out infinite;
+  animation: scan-line 2.5s ease-in-out infinite;
+}
+
+.animate-scanner-ring {
+  animation: scanner-ring 2s ease-in-out infinite;
+}
+
+.animate-corner-pulse {
+  animation: scanner-corner-pulse 1.5s ease-in-out infinite;
+}
+
+.animate-grid-sweep {
+  animation: grid-sweep 3s linear infinite;
 }
